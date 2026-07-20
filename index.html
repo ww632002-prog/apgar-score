@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e66be">
+  <meta name="description" content="신생아 APGAR 점수 체크 및 자동 계산 도구">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="APGAR">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>APGAR Score</title>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">NEWBORN ASSESSMENT</p>
+      <h1>APGAR Score</h1>
+      <p class="subtitle">항목을 체크하면 점수가 자동으로 계산됩니다.</p>
+    </div>
+    <button id="installBtn" class="install-btn" hidden>앱 설치</button>
+  </header>
+
+  <main>
+    <section class="card time-card" aria-labelledby="time-title">
+      <div class="section-heading">
+        <h2 id="time-title">평가 시점</h2>
+        <span id="saveState" class="save-state">자동 저장</span>
+      </div>
+      <div class="time-tabs" role="tablist" aria-label="평가 시점 선택">
+        <button class="time-tab active" data-time="1" role="tab" aria-selected="true">1분</button>
+        <button class="time-tab" data-time="5" role="tab" aria-selected="false">5분</button>
+        <button class="time-tab" data-time="10" role="tab" aria-selected="false">10분</button>
+      </div>
+    </section>
+
+    <section id="criteriaList" class="criteria-list" aria-label="APGAR 평가 항목"></section>
+
+    <section class="card score-card" aria-live="polite">
+      <div>
+        <p class="score-label"><span id="currentTimeLabel">1분</span> 평가 점수</p>
+        <p class="score"><span id="totalScore">0</span><small>/10점</small></p>
+        <p id="progressText" class="progress-text">5개 항목을 모두 선택해 주세요.</p>
+      </div>
+      <div class="score-ring" id="scoreRing" aria-hidden="true"><span id="ringScore">0</span></div>
+    </section>
+
+    <section class="card summary-card">
+      <div class="section-heading">
+        <h2>평가 결과</h2>
+        <button id="copyBtn" class="text-btn">결과 복사</button>
+      </div>
+      <div class="summary-grid">
+        <button class="summary-item" data-summary-time="1">
+          <span>1분</span><strong id="summary1">미완료</strong>
+        </button>
+        <button class="summary-item" data-summary-time="5">
+          <span>5분</span><strong id="summary5">미완료</strong>
+        </button>
+        <button class="summary-item" data-summary-time="10">
+          <span>10분</span><strong id="summary10">미완료</strong>
+        </button>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="resetCurrentBtn" class="secondary-btn">현재 시점 초기화</button>
+      <button id="resetAllBtn" class="danger-btn">전체 초기화</button>
+    </div>
+
+    <section class="notice">
+      <h2>사용 시 주의</h2>
+      <p>본 도구는 APGAR 점수의 기록과 교육을 위한 보조도구입니다. 신생아 소생술의 시작 여부나 치료 결정을 APGAR 점수만으로 판단하지 마세요.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
